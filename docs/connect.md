@@ -83,6 +83,22 @@ After a few seconds 'Connection Info' should refresh automatically to report `St
 
 ## Advanced: Assign static 
 
+Systems based on Debian 13 and later use NetworkManger. For older systems, see the changes to dhcpcd below. You can determine what version of Debian you have by running `lsb_release -a`.
+
+First, look at the network connections that NetworkManager knows about with `nmcli con show`.
+
+Next, set the network settings that apply to your environment, like so:
+
+```sh
+nmcli con mod "Wired connection 1"  ipv4.addresses "192.168.1.10/24" ipv4.gateway "192.168.1.1" ipv4.dns "192.168.1.1,4.2.2.2" ipv4.method "manual"
+```
+
+That's it! The new settings will take effect immediately and be persistent across reboots.
+
+### Legacy systems
+
+These instruction are only for outdated systems running older versions of Debian. If you're using Debian 13 or later, use the instructions above and skip this section.
+
 If local static IP address is required the easiest way is to allow IP address to be given via DHCP then fix the IP address on the router. Not all routers support this.
 
 Alternatively to set a static IP address on the emonPi itself connect via SSH and edit /etc/network/interfaces. E.g the following commands will SSH into emonPi, create backup of the interfaces file then setup a static IP on Ethernet. For WiFi change eth0 to wlan0.
