@@ -25,6 +25,10 @@ One possibility is to use the sign (positive or negative) of the output of a CT 
 
 ## Option 1: Using an Optical pulse sensor
 
+```{note}
+We no longer stock the optical pulse sensor. The one we supplied was the [OP-mini from Tespro](https://tespro.ca/en/products/op-mini/), which you can buy from them directly: check how it connects to the RJ45 pulse input before ordering. For whole-house electricity monitoring we now usually recommend a clip-on CT sensor around the meter's incoming cable instead, as optical pickups are not always reliable.
+```
+
 ![optical_pulse_emonpi.png](img/optical_pulse_emonpi.jpg)
 
 ```{warning}
